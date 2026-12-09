@@ -1,0 +1,321 @@
+<title>ingingeyepung</title>
+<meta name="claude:search" content="ร้านขนตาปลอมออนไลน์แบบต้นแบบที่ใช้งานได้ มีหน้าแรก หน้ารวมสินค้าพร้อมตัวกรองและค้นหา หน้ารายละเอียดสินค้า และตะกร้า สไตล์ชมพูอมม่วงแบบนิตยสาร ขนตาตัวอย่างเป็นภาพวาด สินค้าและราคาเป็นข้อมูลตัวอย่าง lash shop storefront prototype">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6F6;--surface:#FFFFFF;--blush:#F4E1E6;--lilac:#E8DDF0;--ink:#2A2230;--muted:#6A5F70;--line:#E6D8DC;--accent:#B8426B;--on-accent:#FFFFFF;--footer:#2A2230;--on-footer:#E9DEE3;--footer-muted:#BFB1BA;--display:'Bodoni Moda',Georgia,serif;--body:'Noto Sans Thai',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1E1824;--surface:#2A2232;--blush:#3A2A38;--lilac:#34294A;--ink:#F3EAF0;--muted:#BBAEC2;--line:#43374D;--accent:#E27AA0;--on-accent:#1E1824;--footer:#151019;--on-footer:#E9DEE3;--footer-muted:#B3A5BB;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1824;--surface:#2A2232;--blush:#3A2A38;--lilac:#34294A;--ink:#F3EAF0;--muted:#BBAEC2;--line:#43374D;--accent:#E27AA0;--on-accent:#1E1824;--footer:#151019;--on-footer:#E9DEE3;--footer-muted:#B3A5BB;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance;line-height:1.3;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:72px}
+.promo{background:var(--footer);color:var(--on-footer);font-size:13px;text-align:center;padding:10px 16px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;padding-block:10px}
+.logo{font:italic 500 28px var(--display);text-decoration:none}
+.nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
+.nav a{text-decoration:none;padding:10px 0}
+.nav a[aria-current="page"]{font-weight:600;color:var(--accent)}
+.cartlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:15px}
+.count{min-width:22px;height:22px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:500;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.link{color:var(--accent);font-weight:500}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.muted{color:var(--muted)}
+.hero{background:var(--blush)}
+.hero .w{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero .txt{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{font-size:18px;line-height:1.7;max-width:460px}
+.hero .art{flex:1 1 360px;min-width:0}
+.leaf{aspect-ratio:5/4;border-radius:0 50% 0 50%;background:var(--lilac);display:flex;align-items:center;justify-content:center;max-width:100%}
+.leaf svg{width:72%;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.sech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:32px}
+.sech h2{font-size:clamp(28px,4vw,36px)}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.style{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.style .thumb{aspect-ratio:4/5}
+.style span{font-size:18px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
+.thumb{position:relative;aspect-ratio:1;border-radius:16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb svg{width:84%;color:var(--ink)}
+.t-blush{background:var(--blush)}.t-lilac{background:var(--lilac)}
+.badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--on-accent);font-size:12px;padding:2px 10px;border-radius:999px}
+.badge.new{background:var(--ink);color:var(--bg)}
+.card .cat{font-size:13px;color:var(--muted)}
+.card .nm{font-size:16px;font-weight:500}
+.card:hover .nm{color:var(--accent)}
+.alt{background:var(--surface)}
+.about{background:var(--lilac)}
+.about h2{font:italic 500 clamp(28px,4vw,36px)/1.3 var(--display);margin-bottom:12px}
+.about p{max-width:600px;color:var(--muted);line-height:1.7}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:32px 24px;text-align:center;color:var(--muted);font-size:14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.pagehead{background:var(--blush);padding-block:36px}
+.pagehead h1{font-size:clamp(30px,5vw,40px)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--muted)}
+.shop{display:flex;flex-wrap:wrap;gap:36px 48px;align-items:flex-start;padding-block:40px 80px}
+.side{flex:0 0 220px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.side fieldset{border:0;margin:0;padding:0;min-width:0}
+.side legend{font-weight:600;margin-bottom:6px;padding:0}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.field{width:100%;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.list{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.listbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.pdp{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:flex-start;padding-block:24px 72px}
+.pdp .gal{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.pdp .gal .main{aspect-ratio:1;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.pdp .gal .main svg{width:86%;color:var(--ink)}
+.pdp .gal .note{font-size:13px;color:var(--muted)}
+.pdp .info{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.pdp h1{font-size:clamp(28px,4vw,36px)}
+.price{font-size:28px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.pill{min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--surface)}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer}
+.qty span{min-width:32px;text-align:center;font-weight:500}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px 20px;background:var(--surface);font-size:14px;line-height:1.7;color:var(--muted)}
+.box b{color:var(--ink)}
+dl.spec{margin:0}
+dl.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+dl.spec dt{color:var(--muted)}dl.spec dd{margin:0;text-align:right}
+.two{display:flex;flex-wrap:wrap;gap:40px}
+.two>div{flex:1 1 340px;min-width:0}
+.two h2{font-size:26px;margin-bottom:16px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin-top:8px;font-size:14px;color:var(--muted)}
+.cart{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start;padding-block:32px 80px}
+.lines{flex:1 1 440px;min-width:0;border-top:1px solid var(--line)}
+.line{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.line .th{flex:0 0 96px;width:96px;aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.line .th svg{width:86%;color:var(--ink)}
+.line .meta{flex:1 1 160px;min-width:0}
+.line .ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.line .amt{min-width:72px;text-align:right;font-weight:500}
+.del{min-height:44px;padding:0 8px;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:14px}
+.sum{flex:1 1 300px;min-width:0;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.sum h2{font-size:22px}
+.sum .r{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.sum .r.t{font-size:20px;font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+.notice{background:var(--blush);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.6;color:var(--muted)}
+.todo{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+footer{background:var(--footer);color:var(--on-footer);padding-block:48px}
+footer .w{display:flex;flex-wrap:wrap;gap:36px 56px;justify-content:space-between}
+footer .col{display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0}
+footer .col b{font-weight:600}
+footer .logo{color:var(--on-footer);font-size:26px}
+footer .sub{color:var(--footer-muted)}
+footer a{text-decoration:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}html{scroll-behavior:auto}}
+@media (max-width:600px){.band{padding-block:48px}.hero .w{gap:32px}}
+</style>
+
+<div class="promo">โหมดตัวอย่าง: สินค้า ราคา และการชำระเงินยังไม่ใช่ข้อมูลจริง</div>
+<header class="top"><div class="w">
+<a class="logo" href="#home">ingingeyepung</a>
+<nav class="nav" aria-label="เมนูหลัก"><a href="#shop" data-nav="shop">ขนตาทั้งหมด</a><a href="#shop-new" data-nav="shop">มาใหม่</a><a href="#shop-best" data-nav="shop">ขายดี</a></nav>
+<a class="cartlink" href="#cart" aria-label="ตะกร้าสินค้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>ตะกร้า <span class="count" id="count">0</span></a>
+</div></header>
+<main id="view"></main>
+<footer><div class="w">
+<div class="col"><a class="logo" href="#home">ingingeyepung</a><span class="sub">ขนตาปลอม</span></div>
+<div class="col"><b>ติดต่อเรา</b><span>LINE: [ไอดีรอยืนยัน]</span><span>Instagram: [รอยืนยัน]</span><span>TikTok: [รอยืนยัน]</span></div>
+<div class="col"><b>เมนู</b><a href="#shop">ขนตาทั้งหมด</a><a href="#cart">ตะกร้าสินค้า</a></div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var TYPES={natural:'ธรรมชาติ',volume:'ฟู วอลลุ่ม',wispy:'ไวสปี้',magnetic:'แม่เหล็ก'};
+var P=[
+{id:1,type:'natural',tag:'best',price:199,tint:'blush'},
+{id:2,type:'natural',tag:'',price:229,tint:'lilac'},
+{id:3,type:'volume',tag:'best',price:249,tint:'blush'},
+{id:4,type:'wispy',tag:'new',price:259,tint:'lilac'},
+{id:5,type:'magnetic',tag:'',price:329,tint:'blush'},
+{id:6,type:'volume',tag:'new',price:279,tint:'lilac'},
+{id:7,type:'wispy',tag:'',price:239,tint:'blush'},
+{id:8,type:'magnetic',tag:'best',price:349,tint:'lilac'}];
+P.forEach(function(p){p.name='ขนตาตัวอย่าง 0'+p.id;p.cat=TYPES[p.type]});
+var OPTS=['ตัวเลือก 1','ตัวเลือก 2','ตัวเลือก 3'];
+function byId(id){for(var i=0;i<P.length;i++){if(P[i].id===id)return P[i]}return null}
+function money(n){return '฿'+n.toLocaleString('en-US')}
+
+function lash(type,id){
+var c={natural:{n:16,len:30,w:1.6},volume:{n:26,len:44,w:2.4},wispy:{n:22,len:40,w:1.5},magnetic:{n:18,len:34,w:1.9}}[type];
+var B=118,s='',i,t,x,y,a,L,ex,ey,cx,cy,bend;
+for(i=0;i<c.n;i++){
+t=i/(c.n-1);x=30+t*240;y=B-6+56*t*(1-t)-(B-96)+0;
+y=B+56*t*(1-t)-20;
+a=(-90+(t-0.5)*72)*Math.PI/180;
+L=c.len*(0.72+0.28*Math.sin(t*Math.PI));
+if(type==='wispy'){L*=(i%2?1:0.62)}
+if(type==='volume'){L*=(0.9+0.1*((i*7+id)%3))}
+if(type==='natural'){L*=(0.9+0.1*((i*5+id)%3)/2)}
+ex=x+Math.cos(a)*L;ey=y+Math.sin(a)*L;
+bend=(t<0.5?-1:1)*5;
+cx=x+Math.cos(a)*L*0.5+bend;cy=y+Math.sin(a)*L*0.55;
+s+='<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1)+'" stroke-width="'+c.w+'"/>';
+}
+var band='<path d="M30 '+(B-20)+' Q150 '+(B-20+56)+' 270 '+(B-20)+'" stroke-width="3.4"/>';
+var extra='';
+if(type==='magnetic'){extra='<circle cx="62" cy="'+(B-20+12)+'" r="4" fill="currentColor" stroke="none"/><circle cx="150" cy="'+(B-20+28)+'" r="4" fill="currentColor" stroke="none"/><circle cx="238" cy="'+(B-20+12)+'" r="4" fill="currentColor" stroke="none"/>'}
+return '<svg viewBox="0 0 300 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">'+s+band+extra+'</svg>';
+}
+
+var cart=[];
+try{var raw=JSON.parse(localStorage.getItem('ing-cart'));if(Array.isArray(raw))cart=raw.filter(function(l){return l&&byId(l.id)&&l.qty>0})}catch(e){}
+function save(){try{localStorage.setItem('ing-cart',JSON.stringify(cart))}catch(e){}}
+function count(){var n=0;cart.forEach(function(l){n+=l.qty});return n}
+function refreshCount(){document.getElementById('count').textContent=count()}
+var toastT;
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.className='on';clearTimeout(toastT);toastT=setTimeout(function(){el.className=''},2200)}
+
+var view=document.getElementById('view');
+var pdp={opt:0,qty:1};
+var flt={q:'',types:{},sort:'def',mode:''};
+
+function card(p){
+var badge=p.tag==='best'?'<span class="badge">ขายดี</span>':p.tag==='new'?'<span class="badge new">มาใหม่</span>':'';
+return '<a class="card" href="#product-'+p.id+'"><div class="thumb t-'+p.tint+'">'+lash(p.type,p.id)+badge+'</div><div><div class="cat">'+p.cat+'</div><div class="nm">'+p.name+'</div><div>'+money(p.price)+' <span class="muted" style="font-size:12px">ราคาตัวอย่าง</span></div></div></a>';
+}
+
+function home(){
+var best=P.filter(function(p){return p.tag==='best'}).concat(P.filter(function(p){return p.tag!=='best'})).slice(0,4);
+var st=['natural','volume','wispy','magnetic'].map(function(k,i){
+var first=P.filter(function(p){return p.type===k})[0];
+return '<a class="style" href="#shop-'+k+'"><div class="thumb t-'+(i%2?'blush':'lilac')+'">'+lash(k,first.id)+'</div><span>'+TYPES[k]+' <span aria-hidden="true">→</span></span></a>';
+}).join('');
+return '<section class="hero band"><div class="w"><div class="txt"><span class="eyebrow">ขนตาปลอม · ingingeyepung</span><h1>ขนตาที่ใช่<br>สำหรับดวงตาของคุณ</h1><p>เลือกดูตามลุคที่ชอบ ตั้งแต่ธรรมชาติ ไวสปี้ ไปจนถึงแบบปาร์ตี้ แล้วหยิบคู่ที่เข้ากับตาคุณ</p><div class="row"><a class="btn" href="#shop">ดูขนตาทั้งหมด</a><a class="btn ghost" href="#styles">เลือกตามลุค</a></div></div><div class="art"><div class="leaf">'+lash('volume',3)+'</div></div></div></section>'
++'<section class="band" id="styles"><div class="w"><div class="sech"><div><h2>เลือกตามลุค</h2><p class="muted" style="font-size:14px">หมวดหมู่ตัวอย่าง รอยืนยันกับเจ้าของร้านก่อนใช้จริง</p></div></div><div class="styles">'+st+'</div></div></section>'
++'<section class="band alt"><div class="w"><div class="sech"><div><h2>ขายดี</h2><p class="muted" style="font-size:14px">สินค้าตัวอย่าง ภาพขนตาเป็นภาพวาดประกอบ</p></div><a class="link" href="#shop">ดูทั้งหมด →</a></div><div class="grid">'+best.map(card).join('')+'</div></div></section>'
++'<section class="band"><div class="w"><div class="sech"><h2>เสียงจากลูกค้า</h2></div><div class="reviews"><div class="empty">[รีวิวจากลูกค้าจริงจะแสดงตรงนี้]</div><div class="empty">[รีวิวจากลูกค้าจริงจะแสดงตรงนี้]</div><div class="empty">[รีวิวจากลูกค้าจริงจะแสดงตรงนี้]</div></div></div></section>'
++'<section class="band about" style="padding-block:56px"><div class="w"><h2>เรื่องราวของ ingingeyepung</h2><p>[เรื่องราวและแนวคิดของแบรนด์ รอยืนยันจากเจ้าของร้าน]</p></div></section>';
+}
+
+function shopList(){
+var q=flt.q.trim().toLowerCase();
+var any=Object.keys(flt.types).some(function(k){return flt.types[k]});
+var r=P.filter(function(p){
+if(any&&!flt.types[p.type])return false;
+if(flt.mode&&p.tag!==flt.mode)return false;
+if(q&&(p.name+' '+p.cat).toLowerCase().indexOf(q)<0)return false;
+return true});
+if(flt.sort==='asc')r.sort(function(a,b){return a.price-b.price});
+if(flt.sort==='desc')r.sort(function(a,b){return b.price-a.price});
+return r;
+}
+function shopUpdate(){
+var r=shopList();
+document.getElementById('cnt').textContent='แสดง '+r.length+' จาก '+P.length+' รายการ (สินค้าตัวอย่าง)';
+document.getElementById('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty" style="grid-column:1/-1">ไม่พบสินค้าที่ตรงกับตัวกรอง ลองล้างตัวกรองแล้วเลือกใหม่</div>';
+}
+function shop(){
+var chk=Object.keys(TYPES).map(function(k){return '<label class="chk"><input type="checkbox" data-type="'+k+'"'+(flt.types[k]?' checked':'')+'>'+TYPES[k]+'</label>'}).join('');
+var title=flt.mode==='new'?'มาใหม่':flt.mode==='best'?'ขายดี':'ขนตาทั้งหมด';
+return '<section class="pagehead"><div class="w"><div class="crumbs"><a href="#home">หน้าแรก</a> / '+title+'</div><h1>'+title+'</h1></div></section>'
++'<div class="w shop"><aside class="side"><div><label for="q" style="font-weight:600;display:block;margin-bottom:6px">ค้นหา</label><input id="q" class="field" type="search" placeholder="ชื่อหรือประเภท" value="'+flt.q.replace(/"/g,'&quot;')+'"></div><fieldset><legend>ประเภทขนตา</legend>'+chk+'</fieldset><div><label for="sort" style="font-weight:600;display:block;margin-bottom:6px">เรียงตาม</label><select id="sort" class="field"><option value="def"'+(flt.sort==='def'?' selected':'')+'>ค่าเริ่มต้น</option><option value="asc"'+(flt.sort==='asc'?' selected':'')+'>ราคาต่ำไปสูง</option><option value="desc"'+(flt.sort==='desc'?' selected':'')+'>ราคาสูงไปต่ำ</option></select></div><button class="btn ghost" type="button" data-act="clear" style="min-height:44px;padding:0 20px;align-self:flex-start">ล้างตัวกรอง</button><p class="muted" style="font-size:13px;line-height:1.6">ตัวกรองความยาว ความหนา และราคา จะเพิ่มเมื่อยืนยันรายการสินค้าจริง</p></aside>'
++'<div class="list"><div class="listbar"><span id="cnt"></span></div><div class="grid" id="grid"></div></div></div>';
+}
+
+function product(id){
+var p=byId(id);if(!p)return '<div class="w band"><h1>ไม่พบสินค้า</h1><p style="margin-top:12px"><a class="link" href="#shop">กลับไปหน้ารวมสินค้า</a></p></div>';
+var opts=OPTS.map(function(o,i){return '<button type="button" class="pill" data-act="opt" data-i="'+i+'" aria-pressed="'+(pdp.opt===i)+'">'+o+'</button>'}).join('');
+var rel=P.filter(function(x){return x.id!==p.id}).slice(0,4).map(card).join('');
+return '<div class="w"><div class="crumbs" style="padding-top:20px"><a href="#home">หน้าแรก</a> / <a href="#shop">ขนตาทั้งหมด</a> / '+p.name+'</div></div>'
++'<div class="w pdp"><div class="gal"><div class="main t-'+p.tint+'">'+lash(p.type,p.id)+'</div><span class="note">ภาพวาดประกอบ ใช้แทนรูปสินค้าจริงจนกว่าจะอัปโหลดรูป</span></div>'
++'<div class="info"><div><div class="muted" style="font-size:13px">'+p.cat+' · SKU: [รหัสสินค้า]</div><h1>'+p.name+'</h1></div><div class="price">'+money(p.price)+' <span class="muted" style="font-size:13px;font-weight:400">ราคาตัวอย่าง</span></div><p class="muted">[คำอธิบายสินค้า รอยืนยันจากเจ้าของร้าน]</p>'
++'<div style="border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:10px"><span id="ol" style="font-weight:600">ตัวเลือก</span><div class="opts" role="group" aria-labelledby="ol">'+opts+'</div><span class="muted" style="font-size:13px">ตัวเลือกจริงรอยืนยันจากเจ้าของร้าน</span></div>'
++'<div class="row" style="align-items:center"><div class="qty" role="group" aria-label="จำนวน"><button type="button" aria-label="ลดจำนวน" data-act="pdec">−</button><span>'+pdp.qty+'</span><button type="button" aria-label="เพิ่มจำนวน" data-act="pinc">+</button></div><button class="btn" type="button" data-act="add" data-id="'+p.id+'" style="flex:1 1 200px;min-height:52px">ใส่ตะกร้า</button></div>'
++'<div class="box"><b>การจัดส่ง</b><br>[ข้อมูลการจัดส่งและระยะเวลา รอยืนยัน]</div></div></div>'
++'<section class="band alt" style="padding-block:56px"><div class="w two"><div><h2>รายละเอียด</h2><dl class="spec"><div><dt>ประเภท</dt><dd>'+p.cat+'</dd></div><div><dt>วัสดุ</dt><dd>[รอยืนยัน]</dd></div><div><dt>ความยาว</dt><dd>[รอยืนยัน]</dd></div><div><dt>ความหนา</dt><dd>[รอยืนยัน]</dd></div><div><dt>ความงอน</dt><dd>[รอยืนยัน]</dd></div><div><dt>จำนวนชิ้นต่อชุด</dt><dd>[รอยืนยัน]</dd></div></dl></div>'
++'<div><h2>คำถามที่พบบ่อย</h2><details><summary>ใช้ซ้ำได้กี่ครั้ง</summary><p>[คำตอบ รอยืนยัน]</p></details><details><summary>ติดอย่างไร</summary><p>[คำตอบ รอยืนยัน]</p></details><details><summary>เก็บรักษาอย่างไร</summary><p>[คำตอบ รอยืนยัน]</p></details></div></div></section>'
++'<section class="band" style="padding-block:56px"><div class="w"><h2 style="font-size:26px;margin-bottom:20px">รีวิวจากลูกค้า</h2><div class="empty">[รีวิวจากลูกค้าจริงจะแสดงตรงนี้]</div></div></section>'
++'<section class="band hero" style="padding-block:56px"><div class="w"><h2 style="font-size:26px;margin-bottom:28px">สินค้าที่เกี่ยวข้อง</h2><div class="grid">'+rel+'</div></div></section>';
+}
+
+function cartPage(){
+if(!cart.length){return '<section class="pagehead"><div class="w"><h1>ตะกร้าสินค้า</h1></div></section><div class="w band"><div class="empty" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:56px 24px"><span style="font-size:20px;font-weight:500;color:var(--ink)">ตะกร้าของคุณยังว่าง</span><a class="btn" href="#shop">ดูขนตาทั้งหมด</a></div></div>'}
+var sub=0;
+var lines=cart.map(function(l,i){var p=byId(l.id);var t=p.price*l.qty;sub+=t;
+return '<div class="line"><div class="th t-'+p.tint+'">'+lash(p.type,p.id)+'</div><div class="meta"><div class="muted" style="font-size:13px">'+p.cat+'</div><a href="#product-'+p.id+'" style="font-weight:500;text-decoration:none">'+p.name+'</a><div class="muted" style="font-size:14px">'+OPTS[l.opt||0]+' · '+money(p.price)+' ต่อชิ้น</div></div><div class="ctl"><div class="qty" role="group" aria-label="จำนวน"><button type="button" aria-label="ลดจำนวน" data-act="cdec" data-i="'+i+'">−</button><span>'+l.qty+'</span><button type="button" aria-label="เพิ่มจำนวน" data-act="cinc" data-i="'+i+'">+</button></div><span class="amt">'+money(t)+'</span><button class="del" type="button" data-act="cdel" data-i="'+i+'">ลบ</button></div></div>'}).join('');
+return '<section class="pagehead"><div class="w"><h1>ตะกร้าสินค้า</h1></div></section><div class="w cart"><div style="flex:1 1 100%"><p class="notice">ราคาในตะกร้าเป็นราคาตัวอย่าง ใช้แสดงวิธีคิดยอดเท่านั้น ราคาจริงและค่าจัดส่งรอยืนยัน</p></div><div class="lines">'+lines+'</div><div class="sum"><h2>สรุปคำสั่งซื้อ</h2><div class="r"><span class="muted">ยอดรวมสินค้า</span><span>'+money(sub)+'</span></div><div class="r"><span class="muted">ส่วนลด</span><span>—</span></div><div class="r"><span class="muted">ค่าจัดส่ง</span><span>[รอยืนยัน]</span></div><div class="r t"><span>ยอดสุทธิ</span><span>'+money(sub)+'</span></div><a class="btn" href="#checkout" style="min-height:52px">ไปหน้าชำระเงิน</a><a class="link" href="#shop" style="text-align:center;font-size:14px;padding:8px 0">เลือกซื้อต่อ</a></div></div>';
+}
+
+function checkout(){
+if(!cart.length){return '<div class="w band"><h1>ชำระเงิน</h1><p class="muted" style="margin:12px 0 20px">ตะกร้ายังว่าง เลือกสินค้าก่อนไปหน้าชำระเงิน</p><a class="btn" href="#shop">ดูขนตาทั้งหมด</a></div>'}
+var sub=0;cart.forEach(function(l){sub+=byId(l.id).price*l.qty});
+return '<section class="pagehead"><div class="w"><div class="crumbs"><a href="#cart">ตะกร้า</a> / ชำระเงิน</div><h1>ชำระเงิน</h1></div></section><div class="w cart"><div class="lines" style="border-top:0;display:flex;flex-direction:column;gap:16px"><div class="box"><b>หน้านี้ยังรับออเดอร์จริงไม่ได้</b><br>ยังไม่ได้เชื่อมต่อระบบด้านล่าง จึงไม่มีการตัดเงินหรือสร้างคำสั่งซื้อใดๆ</div><ul class="todo"><li>ระบบชำระเงิน (เช่น พร้อมเพย์ หรือบัตร) ต้องเลือกผู้ให้บริการและสมัครบัญชี</li><li>ฐานข้อมูลสินค้า สต็อก และคำสั่งซื้อ</li><li>บริการขนส่งและการคิดค่าจัดส่ง</li><li>อีเมลหรือ LINE แจ้งสถานะคำสั่งซื้อ</li><li>ระบบหลังบ้านสำหรับเจ้าของร้าน</li></ul><div><a class="btn ghost" href="#cart">กลับไปตะกร้า</a></div></div><div class="sum"><h2>สรุปคำสั่งซื้อ</h2><div class="r"><span class="muted">จำนวนสินค้า</span><span>'+count()+' ชิ้น</span></div><div class="r t"><span>ยอดสุทธิ (ตัวอย่าง)</span><span>'+money(sub)+'</span></div><button class="btn" type="button" disabled>ยืนยันคำสั่งซื้อ (ยังไม่เปิดใช้งาน)</button></div></div>';
+}
+
+function render(scroll){
+var h=(location.hash||'#home').slice(1),m;
+var nav='';
+if(h==='home'||h==='styles'){view.innerHTML=home();document.title='ingingeyepung'}
+else if(h.indexOf('shop')===0){
+var sub=h.slice(5);
+flt.mode=(sub==='new'||sub==='best')?sub:'';
+if(scroll||!view.querySelector('#grid')){flt.types={};if(TYPES[sub]){flt.types[sub]=true}}
+view.innerHTML=shop();shopUpdate();nav='shop';document.title='ขนตาทั้งหมด · ingingeyepung'}
+else if((m=h.match(/^product-(\d+)$/))){pdp={opt:pdp.opt,qty:pdp.qty};view.innerHTML=product(parseInt(m[1],10));nav='shop';document.title='สินค้า · ingingeyepung'}
+else if(h==='cart'){view.innerHTML=cartPage();document.title='ตะกร้า · ingingeyepung'}
+else if(h==='checkout'){view.innerHTML=checkout();document.title='ชำระเงิน · ingingeyepung'}
+else{view.innerHTML=home()}
+var links=document.querySelectorAll('[data-nav]');
+for(var i=0;i<links.length;i++){if(links[i].getAttribute('href')==='#'+h){links[i].setAttribute('aria-current','page')}else{links[i].removeAttribute('aria-current')}}
+refreshCount();
+if(scroll){window.scrollTo(0,0)}
+}
+var lastHash=null;
+window.addEventListener('hashchange',function(){
+var h=location.hash;
+if(h==='#styles'){var el=document.getElementById('styles');if(el){el.scrollIntoView()}return}
+if(h.indexOf('#product-')===0&&lastHash!==h){pdp={opt:0,qty:1}}
+lastHash=h;render(true)});
+lastHash=location.hash;
+
+document.addEventListener('click',function(e){
+var b=e.target.closest('[data-act]');if(!b)return;
+var a=b.getAttribute('data-act'),i=parseInt(b.getAttribute('data-i'),10);
+var h=(location.hash||'#home').slice(1);
+if(a==='opt'){pdp.opt=i;render(false)}
+else if(a==='pinc'){pdp.qty=Math.min(99,pdp.qty+1);render(false)}
+else if(a==='pdec'){pdp.qty=Math.max(1,pdp.qty-1);render(false)}
+else if(a==='add'){
+var id=parseInt(b.getAttribute('data-id'),10),f=null;
+cart.forEach(function(l){if(l.id===id&&l.opt===pdp.opt)f=l});
+if(f){f.qty=Math.min(99,f.qty+pdp.qty)}else{cart.push({id:id,opt:pdp.opt,qty:pdp.qty})}
+save();refreshCount();toast('เพิ่มลงตะกร้าแล้ว ('+byId(id).name+' × '+pdp.qty+')')}
+else if(a==='cinc'){cart[i].qty=Math.min(99,cart[i].qty+1);save();render(false)}
+else if(a==='cdec'){cart[i].qty=Math.max(1,cart[i].qty-1);save();render(false)}
+else if(a==='cdel'){cart.splice(i,1);save();render(false)}
+else if(a==='clear'){flt.q='';flt.types={};flt.sort='def';render(false)}
+});
+document.addEventListener('input',function(e){
+if(e.target.id==='q'){flt.q=e.target.value;shopUpdate()}});
+document.addEventListener('change',function(e){
+var t=e.target;
+if(t.getAttribute&&t.getAttribute('data-type')){flt.types[t.getAttribute('data-type')]=t.checked;shopUpdate()}
+else if(t.id==='sort'){flt.sort=t.value;shopUpdate()}});
+
+render(false);
+})();
+</script>
